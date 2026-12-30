@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDFly - Image to PDF Converter</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icon">P</span>
+                <span>PDFly</span>
+            </a>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#converter">Converter</a>
+                <a href="#features">Features</a>
+            </nav>
+
+            <a href="#uploadSection" class="nav-button">Get Started →</a>
+
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="badge">✨ Simple. Fast. Secure.</div>
+
+                <h1>
+                    Convert Images into
+                    <span>PDFs</span>
+                    in Seconds
+                </h1>
+
+                <p>
+                    Transform your images into professional PDF documents.
+                    Customize pages, manage image quality and download
+                    your PDF effortlessly.
+                </p>
+
+                <a href="#uploadSection" class="hero-button">
+                    Convert Images Now →
+                </a>
+
+                <div class="hero-points">
+                    <span>✓ Free to use</span>
+                    <span>✓ Easy to use</span>
+                    <span>✓ No registration</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="converter-section" id="converter">
+
+            <div class="section-heading">
+
+                <span class="section-label">IMAGE TO PDF TOOL</span>
+
+                <h2>Convert Your Images</h2>
+
+                <p>
+                    Upload your images, customize PDF settings and create
+                    your document.
+                </p>
+
+            </div>
+
+
+            <div class="converter-container">
+
+                <!-- UPLOAD -->
+
+                <div class="upload-card" id="uploadSection">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>Upload Images</h3>
+                            <p>Select or drag multiple images</p>
+                        </div>
+
+                        <span class="step-number">01</span>
+
+                    </div>
+
+                    <label for="imageInput" class="upload-area" id="uploadArea">
+
+                        <div class="upload-icon">↑</div>
+
+                        <h3>Drag & Drop Your Images</h3>
+
+                        <p>
+                            Drag images here or click below to browse.
+                        </p>
+
+                        <span class="browse-button">Browse Images</span>
+
+                        <small>
+                            JPG, JPEG, PNG, WEBP and GIF supported · Maximum 20 MB per image
+                        </small>
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/png,image/webp,image/gif,image/bmp"
+                        multiple
+                        hidden
+                    >
+
+                </div>
+
+
+                <!-- SELECTED IMAGES -->
+
+                <div class="preview-section" id="selectedImagesSection">
+
+                    <div class="preview-heading">
+
+                        <div>
+                            <h3>Selected Images</h3>
+                            <p id="imageCount">No images selected</p>
+                        </div>
+
+                        <button id="clearAllBtn" class="clear-all-btn" type="button" disabled>
+                            Clear All
+                        </button>
+
+                    </div>
+
+                    <div id="preview" class="preview-grid"></div>
+
+                    <button id="nextBtn" class="next-button" type="button" disabled>
+                        Next: PDF Settings <span>→</span>
+                    </button>
+
+                </div>
+
+
+                <!-- PDF SETTINGS -->
+
+                <div class="settings-card" id="pdfSettingsSection">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>PDF Settings</h3>
+                            <p>Customize your document</p>
+                        </div>
+
+                        <span class="step-number">02</span>
+
+                    </div>
+
+
+                    <div class="settings-grid">
+
+                        <div class="form-group">
+
+                            <label for="pageSize">Page Size</label>
+
+                            <select id="pageSize">
+                                <option value="a4">A4</option>
+                                <option value="a3">A3</option>
+                                <option value="letter">Letter</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="orientation">Page Orientation</label>
+
+                            <select id="orientation">
+                                <option value="portrait">Portrait</option>
+                                <option value="landscape">Landscape</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="qualityMode">Image Quality</label>
+
+                            <select id="qualityMode">
+                                <option value="high">High Quality</option>
+                                <option value="balanced" selected>Balanced</option>
+                                <option value="small">Small File Size</option>
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="maxPdfSize">Maximum PDF Size</label>
+
+                            <div class="size-input">
+
+                                <input
+                                    type="number"
+                                    id="maxPdfSize"
+                                    placeholder="Optional"
+                                    min="0"
+                                    step="any"
+                                >
+
+                                <select id="sizeUnit">
+                                    <option value="KB">KB</option>
+                                    <option value="MB" selected>MB</option>
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="info-box">
+                        💡 Leave maximum PDF size empty if you don't want to set a size limit.
+                    </div>
+
+
+                    <button id="convertBtn" class="convert-button" disabled>
+                        Convert to PDF <span>→</span>
+                    </button>
+
+
+                    <div id="progressContainer" class="progress-container" hidden>
+
+                        <div class="progress-heading">
+                            <span id="progressText">Preparing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+
+                        <div
+                            class="progress-track"
+                            role="progressbar"
+                            aria-label="PDF processing progress"
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                            aria-valuenow="0"
+                            id="progressBar"
+                        >
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+
+                    </div>
+
+                    <p id="status" class="status-message"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES -->
+
+        <section class="features-section" id="features">
+
+            <div class="section-heading">
+
+                <span class="section-label">WHY PDFLY?</span>
+
+                <h2>Everything You Need</h2>
+
+                <p>
+                    A simple and convenient way to create PDF documents
+                    from your images.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fast Conversion</h3>
+                    <p>Convert multiple images into PDF documents with just a few clicks.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Custom Settings</h3>
+                    <p>Choose page size, orientation and image quality according to your needs.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Size Optimization</h3>
+                    <p>Control image quality and try to achieve your desired PDF file size.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+                    <h3>PDF Management</h3>
+                    <p>Rename, compress and manage your PDF pages after conversion.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <a href="index.html" class="logo footer-logo">
+                <span class="logo-icon">P</span>
+                <span>PDFly</span>
+            </a>
+
+            <p>Make your documents simple.</p>
+
+            <span class="copyright">
+                © 2026 PDFly. All rights reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

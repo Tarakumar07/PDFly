@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDFly - Manage Your PDF</title>
+
+    <link rel="stylesheet" href="download.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span class="logo-icon">P</span>
+            <span>PDFly</span>
+        </div>
+
+        <button id="backBtn" class="back-btn" type="button">
+            ← Back to Editor
+        </button>
+
+    </nav>
+
+    <main class="main-container">
+
+        <!-- HEADING -->
+
+        <section class="page-heading">
+
+            <span class="badge">PDF MANAGEMENT</span>
+
+            <h1>Manage Your <span>PDF</span></h1>
+
+            <p>
+                Organize your pages, preview your document and download your PDF.
+            </p>
+
+        </section>
+
+        <!-- PAGE MANAGEMENT -->
+
+        <section class="page-management">
+
+            <div class="section-title">
+
+                <h2>Manage PDF Pages</h2>
+
+                <p>
+                    Reorder or delete pages before finalizing your PDF.
+                </p>
+
+            </div>
+
+            <div class="page-management-box">
+
+                <div class="page-management-header">
+
+                    <div>
+                        <h3>Your Pages</h3>
+                        <p>Organize your PDF pages.</p>
+                    </div>
+
+                    <span class="edit-badge">EDIT PAGES</span>
+
+                </div>
+
+                <div id="pageList" class="page-list"></div>
+
+                <div class="apply-section">
+
+                    <p>
+                        Apply your changes to update the PDF document.
+                    </p>
+
+                    <button id="applyChangesBtn" class="primary-btn" type="button">
+                        Apply Page Changes
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PDF PREVIEW -->
+
+        <section class="preview-section">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>PDF Preview</h2>
+                    <p>View your updated PDF document.</p>
+                </div>
+
+                <div class="pdf-badge">
+                    PDF DOCUMENT
+                </div>
+
+            </div>
+
+            <div class="pdf-viewer">
+
+                <div id="pdfCanvasContainer">
+
+                    <p id="previewMessage">
+                        Loading PDF preview...
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="file-information">
+
+                <div class="file-icon">PDF</div>
+
+                <div class="file-details">
+
+                    <h3 id="fileNameDisplay">
+                        Your PDF Document
+                    </h3>
+
+                    <p id="fileInfo">
+                        Loading PDF information...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PDF TOOLS -->
+
+        <section class="tools-section">
+
+            <div class="section-title">
+
+                <h2>PDF Tools</h2>
+
+                <p>
+                    Make final adjustments to your PDF document.
+                </p>
+
+            </div>
+
+            <div class="tools-grid">
+
+                <!-- RENAME -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon purple">✏️</div>
+
+                    <h3>Rename PDF</h3>
+
+                    <p>
+                        Change the name of your PDF document.
+                    </p>
+
+                    <input
+                        type="text"
+                        id="fileName"
+                        placeholder="Enter PDF name"
+                    >
+
+                    <button id="renameBtn" class="secondary-btn" type="button">
+                        Rename PDF
+                    </button>
+
+                </div>
+
+                <!-- COMPRESS -->
+
+                <div class="tool-card">
+
+                    <div class="tool-icon blue">🗜️</div>
+
+                    <h3>Compress PDF</h3>
+
+                    <p>
+                        Reduce your PDF file size by adjusting quality.
+                    </p>
+
+                    <label for="compressionLevel">
+                        Compression Level
+                    </label>
+
+                    <select id="compressionLevel">
+
+                        <option value="high">
+                            High Quality
+                        </option>
+
+                        <option value="balanced" selected>
+                            Balanced
+                        </option>
+
+                        <option value="small">
+                            Smallest Size
+                        </option>
+
+                    </select>
+
+                    <button id="compressBtn" class="secondary-btn" type="button">
+                        Compress PDF
+                    </button>
+
+                </div>
+
+                <!-- DOWNLOAD -->
+
+                <div class="tool-card download-card">
+
+                    <div class="tool-icon green">⬇️</div>
+
+                    <h3>Download PDF</h3>
+
+                    <p>
+                        Save your final PDF document to your device.
+                    </p>
+
+                    <div class="download-info">
+                        Your document is ready to download.
+                    </div>
+
+                    <button id="downloadBtn" class="primary-btn" type="button">
+                        Download PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <div id="status" class="status-message">
+            Your PDF is ready.
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="logo">
+
+            <span class="logo-icon">P</span>
+            <span>PDFly</span>
+
+        </div>
+
+        <p>
+            Simple tools for managing your PDF documents.
+        </p>
+
+        <span class="copyright">
+            © 2026 PDFly. All rights reserved.
+        </span>
+
+    </footer>
+
+    <!-- jsPDF -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- PDF.js -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+
+    <script src="download.js"></script>
+
+</body>
+
+</html>
